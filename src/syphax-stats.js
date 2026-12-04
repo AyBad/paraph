@@ -27,6 +27,26 @@ export function syphaxCount(field, n = 1) {
   } catch (e) { }
 }
 
+// alertes techniques (erreurs de la page) : compteur du jour par message dans la console, sans donnée personnelle
+const sent = new Set(); let VER = "";
+function report(type, msg) {
+  if (!APP || sent.size >= 5) return;
+  msg = String(msg || "").slice(0, 240); const key = type + ":" + msg; if (sent.has(key)) return; sent.add(key);
+  let h = 0; for (const c of key) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const S = v => ({ stringValue: v });
+  try {
+    fetch(DB + ":commit?key=" + KEY, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ writes: [{ update: { name: "projects/kawarjia-1ede9/databases/(default)/documents/alerts/" + APP + "_" + day() + "_" + h.toString(16), fields: { app: S(APP), type: S(type), msg: S(msg), ver: S(VER), device: S((navigator.userAgent || "").slice(0, 80)), day: S(day()) } },
+        updateMask: { fieldPaths: ["app", "type", "msg", "ver", "device", "day"] }, updateTransforms: [{ fieldPath: "count", increment: { integerValue: "1" } }, { fieldPath: "ts", setToServerValue: "REQUEST_TIME" }] }] })
+    }).catch(() => { });
+  } catch (e) { }
+}
+try {
+  window.addEventListener("error", e => report("js", (e.message || "erreur") + (e.filename ? " @ " + e.filename.split("/").pop() + ":" + e.lineno : "")));
+  window.addEventListener("unhandledrejection", e => report("js", "Promesse rejetée : " + String(e.reason && (e.reason.message || e.reason))));
+} catch (e) { }
+
 const newer = (a, b) => { const x = String(a).split(".").map(Number), y = String(b).split(".").map(Number); for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) != (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return false; };
 
 function box(text, button, onClick, blocking) {
@@ -45,7 +65,7 @@ function box(text, button, onClick, blocking) {
 
 // à l'ouverture : compte l'ouverture (et la première installation), puis applique les réglages de l'application
 export async function syphaxStart(app, version) {
-  APP = app;
+  APP = app; VER = String(version || "");
   if (!get("seen")) { set("seen", "1"); syphaxCount("new_users"); }
   syphaxCount("opens");
   try {
