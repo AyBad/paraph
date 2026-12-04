@@ -58,7 +58,7 @@ export default {
  "thickness": "Thickness",
  "edit": "Edit",
  "home": "Home",
- "privacy": "Your documents and profiles stay on this device. Nothing is sent to a server.",
+ "privacy": "Your documents and profiles stay on this device.",
  "unnamed": "Unnamed",
  "exporting": "Creating the PDF…",
  "iosInstall": "On iPhone: tap Share, then “Add to Home Screen”.",

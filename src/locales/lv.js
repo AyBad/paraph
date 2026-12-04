@@ -58,7 +58,7 @@ export default {
  "thickness": "Biezums",
  "edit": "Rediģēt",
  "home": "Sākums",
- "privacy": "Jūsu dokumenti un profili paliek šajā ierīcē. Nekas netiek sūtīts uz serveri.",
+ "privacy": "Jūsu dokumenti un profili paliek šajā ierīcē.",
  "unnamed": "Bez nosaukuma",
  "exporting": "Izveido PDF…",
  "iosInstall": "iPhone: pieskarieties Kopīgot, pēc tam “Pievienot sākuma ekrānam”.",

@@ -58,7 +58,7 @@ export default {
  "thickness": "Vastagság",
  "edit": "Szerkesztés",
  "home": "Kezdőlap",
- "privacy": "Dokumentumai és profiljai ezen az eszközön maradnak. Semmi sem kerül szerverre.",
+ "privacy": "Dokumentumai és profiljai ezen az eszközön maradnak.",
  "unnamed": "Névtelen",
  "exporting": "PDF készítése…",
  "iosInstall": "iPhone-on: koppintson a Megosztásra, majd a „Főképernyőhöz adás” elemre.",

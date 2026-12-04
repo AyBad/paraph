@@ -58,7 +58,7 @@ export default {
  "thickness": "Tykkelse",
  "edit": "Rediger",
  "home": "Hjem",
- "privacy": "Dokumentene og profilene dine blir på denne enheten. Ingenting sendes til en server.",
+ "privacy": "Dokumentene og profilene dine blir på denne enheten.",
  "unnamed": "Uten navn",
  "exporting": "Lager PDF…",
  "iosInstall": "På iPhone: trykk på Del og deretter «Legg til på Hjem-skjerm».",

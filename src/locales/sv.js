@@ -58,7 +58,7 @@ export default {
  "thickness": "Tjocklek",
  "edit": "Redigera",
  "home": "Hem",
- "privacy": "Dina dokument och profiler stannar på den här enheten. Inget skickas till en server.",
+ "privacy": "Dina dokument och profiler stannar på den här enheten.",
  "unnamed": "Namnlös",
  "exporting": "Skapar PDF…",
  "iosInstall": "På iPhone: tryck på Dela och sedan ”Lägg till på hemskärmen”.",

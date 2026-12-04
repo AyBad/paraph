@@ -58,7 +58,7 @@ export default {
  "thickness": "Ketebalan",
  "edit": "Edit",
  "home": "Beranda",
- "privacy": "Dokumen dan profil Anda tetap di perangkat ini. Tidak ada yang dikirim ke server.",
+ "privacy": "Dokumen dan profil Anda tetap di perangkat ini.",
  "unnamed": "Tanpa nama",
  "exporting": "Membuat PDF…",
  "iosInstall": "Di iPhone: ketuk Bagikan, lalu “Tambah ke Layar Utama”.",

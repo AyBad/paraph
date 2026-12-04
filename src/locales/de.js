@@ -58,7 +58,7 @@ export default {
  "thickness": "Stärke",
  "edit": "Bearbeiten",
  "home": "Start",
- "privacy": "Ihre Dokumente und Profile bleiben auf diesem Gerät. Nichts wird an einen Server gesendet.",
+ "privacy": "Ihre Dokumente und Profile bleiben auf diesem Gerät.",
  "unnamed": "Ohne Namen",
  "exporting": "PDF wird erstellt…",
  "iosInstall": "Auf dem iPhone: Teilen tippen, dann „Zum Home-Bildschirm“.",

@@ -58,7 +58,7 @@ export default {
  "thickness": "Dikte",
  "edit": "Bewerken",
  "home": "Start",
- "privacy": "Je documenten en profielen blijven op dit apparaat. Er wordt niets naar een server gestuurd.",
+ "privacy": "Je documenten en profielen blijven op dit apparaat.",
  "unnamed": "Naamloos",
  "exporting": "PDF wordt gemaakt…",
  "iosInstall": "Op iPhone: tik op Deel en dan op „Zet op beginscherm”.",

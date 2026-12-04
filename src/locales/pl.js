@@ -58,7 +58,7 @@ export default {
  "thickness": "Grubość",
  "edit": "Edytuj",
  "home": "Start",
- "privacy": "Twoje dokumenty i profile pozostają na tym urządzeniu. Nic nie jest wysyłane na serwer.",
+ "privacy": "Twoje dokumenty i profile pozostają na tym urządzeniu.",
  "unnamed": "Bez nazwy",
  "exporting": "Tworzenie PDF…",
  "iosInstall": "Na iPhonie: dotknij Udostępnij, a potem „Do ekranu początkowego”.",
