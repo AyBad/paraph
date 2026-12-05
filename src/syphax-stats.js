@@ -1,6 +1,6 @@
-// Syphax Apps : statistiques anonymes et réglages à distance (annonce, maintenance, version minimale).
+// Thyna Apps : statistiques anonymes et réglages à distance (annonce, maintenance, version minimale).
 // Aucune donnée personnelle et aucun identifiant : l'application ajoute seulement +1 à des compteurs du jour
-// (ouvertures, utilisations, pubs, achats), visibles en total dans la console d'administration Syphax Apps.
+// (ouvertures, utilisations, pubs, achats), visibles en total dans la console d'administration Thyna Apps.
 // Elle lit aussi les réglages de l'application (annonce, maintenance, version minimale) et les affiche elle-même.
 //
 //   syphaxStart("passforge", "1.3.1");   // à l'ouverture

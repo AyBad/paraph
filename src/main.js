@@ -12,7 +12,7 @@ import { bioAvailable, bioEnroll, bioVerify, lockMode } from './bio.js';
 import { noteFirstUse, maybeAskReview } from './review.js';
 import { showBanner, hideBanner, showInterstitial, removeBannerForPro, prepareInterstitial } from './ads.js';
 import { scanDocument } from './scan.js';
-import { syphaxStart } from './syphax-stats.js';   // compteurs anonymes + réglages à distance (console Syphax Apps)
+import { syphaxStart } from './syphax-stats.js';   // compteurs anonymes + réglages à distance (console Thyna Apps)
 import { version } from '../package.json';
 const IncomingFile = registerPlugin('IncomingFile');
 
