@@ -12,6 +12,8 @@ import { bioAvailable, bioEnroll, bioVerify, lockMode } from './bio.js';
 import { noteFirstUse, maybeAskReview } from './review.js';
 import { showBanner, hideBanner, showInterstitial, removeBannerForPro, prepareInterstitial } from './ads.js';
 import { scanDocument } from './scan.js';
+import { syphaxStart } from './syphax-stats.js';   // compteurs anonymes + réglages à distance (console Thyna Apps)
+import { version } from '../package.json';
 const IncomingFile = registerPlugin('IncomingFile');
 
 const app = document.getElementById('app');
@@ -84,6 +86,7 @@ async function init() {
   }
   applyTheme(await store.getSetting('theme', 'light'));
   noteFirstUse();
+  syphaxStart('paraf', version);
   // the lock is put in place under the opening screen, so nothing shows in between
   if (await lockMode()) lockScreen();
   if ('serviceWorker' in navigator && !native && location.protocol === 'https:') {

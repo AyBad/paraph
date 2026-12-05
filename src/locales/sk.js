@@ -58,7 +58,7 @@ export default {
  "thickness": "Hrúbka",
  "edit": "Upraviť",
  "home": "Domov",
- "privacy": "Vaše dokumenty a profily zostávajú v tomto zariadení. Nič sa neodosiela na server.",
+ "privacy": "Vaše dokumenty a profily zostávajú v tomto zariadení.",
  "unnamed": "Bez názvu",
  "exporting": "Vytvára sa PDF…",
  "iosInstall": "Na iPhone: ťuknite na Zdieľať a potom „Pridať na plochu“.",

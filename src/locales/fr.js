@@ -58,7 +58,7 @@ export default {
  "thickness": "Épaisseur",
  "edit": "Modifier",
  "home": "Accueil",
- "privacy": "Vos documents et profils restent sur cet appareil. Rien n'est envoyé sur un serveur.",
+ "privacy": "Vos documents et profils restent sur cet appareil.",
  "unnamed": "Sans nom",
  "exporting": "Création du PDF…",
  "iosInstall": "Sur iPhone : touchez Partager puis « Sur l'écran d'accueil ».",

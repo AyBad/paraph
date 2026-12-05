@@ -58,7 +58,7 @@ export default {
  "thickness": "Grosime",
  "edit": "Editează",
  "home": "Acasă",
- "privacy": "Documentele și profilurile tale rămân pe acest dispozitiv. Nimic nu este trimis la un server.",
+ "privacy": "Documentele și profilurile tale rămân pe acest dispozitiv.",
  "unnamed": "Fără nume",
  "exporting": "Se creează PDF-ul…",
  "iosInstall": "Pe iPhone: atinge Partajează, apoi „Adaugă pe ecranul principal”.",

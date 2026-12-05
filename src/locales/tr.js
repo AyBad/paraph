@@ -58,7 +58,7 @@ export default {
  "thickness": "Kalınlık",
  "edit": "Düzenle",
  "home": "Ana sayfa",
- "privacy": "Belgeleriniz ve profilleriniz bu cihazda kalır. Hiçbir şey sunucuya gönderilmez.",
+ "privacy": "Belgeleriniz ve profilleriniz bu cihazda kalır.",
  "unnamed": "Adsız",
  "exporting": "PDF oluşturuluyor…",
  "iosInstall": "iPhone'da: Paylaş'a, ardından “Ana Ekrana Ekle”ye dokunun.",

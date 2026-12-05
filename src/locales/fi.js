@@ -58,7 +58,7 @@ export default {
  "thickness": "Paksuus",
  "edit": "Muokkaa",
  "home": "Koti",
- "privacy": "Asiakirjasi ja profiilisi pysyvät tällä laitteella. Mitään ei lähetetä palvelimelle.",
+ "privacy": "Asiakirjasi ja profiilisi pysyvät tällä laitteella.",
  "unnamed": "Nimetön",
  "exporting": "Luodaan PDF…",
  "iosInstall": "iPhonessa: napauta Jaa ja sitten ”Lisää Koti-valikkoon”.",

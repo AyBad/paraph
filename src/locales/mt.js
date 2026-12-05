@@ -58,7 +58,7 @@ export default {
  "thickness": "Ħxuna",
  "edit": "Editja",
  "home": "Dar",
- "privacy": "Id-dokumenti u l-profili tiegħek jibqgħu fuq dan l-apparat. Xejn ma jintbagħat lil server.",
+ "privacy": "Id-dokumenti u l-profili tiegħek jibqgħu fuq dan l-apparat.",
  "unnamed": "Bla isem",
  "exporting": "Qed jinħoloq il-PDF…",
  "iosInstall": "Fuq iPhone: agħfas Share, imbagħad “Add to Home Screen”.",
