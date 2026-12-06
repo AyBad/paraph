@@ -1,4 +1,5 @@
 import { Capacitor } from '@capacitor/core';
+import { syphaxCount } from './syphax-stats.js';
 import { pdfjs, detectFields, detectBoxes, detectZones, exportPdf, fieldTooltips, storedZones } from './docs.js';
 import { t, fmtDate } from './i18n.js';
 import { esc, modal, toast, busy, confirmBox, ICON } from './ui.js';
@@ -1069,6 +1070,7 @@ export async function openEditor({ bytes, name, docId, profiles, profileId, onEx
         // kept as PDF in the app (to open and modify it again); converted when it leaves the app
         const meta = await saveDoc(bn + '.pdf', out, docId, { src: bytes, objs: JSON.parse(JSON.stringify(objs)), fmt });
         docId = meta.id;
+        syphaxCount('uses');   // un document rempli / signé et enregistré
       } catch (err) { console.error(err); bz.close(); toast(t('err') + ' (' + err.message + ')'); return; }
       bz.close(); dirty = false;
       if (onSaved) await onSaved();

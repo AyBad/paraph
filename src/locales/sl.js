@@ -58,7 +58,7 @@ export default {
  "thickness": "Debelina",
  "edit": "Uredi",
  "home": "Domov",
- "privacy": "Vaši dokumenti in profili ostanejo v tej napravi. Nič se ne pošlje na strežnik.",
+ "privacy": "Vaši dokumenti in profili ostanejo v tej napravi.",
  "unnamed": "Brez imena",
  "exporting": "Ustvarjanje PDF…",
  "iosInstall": "Na iPhonu: tapnite Deli, nato »Dodaj na začetni zaslon«.",

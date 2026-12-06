@@ -58,7 +58,7 @@ export default {
  "thickness": "Debljina",
  "edit": "Uredi",
  "home": "Početna",
- "privacy": "Vaši dokumenti i profili ostaju na ovom uređaju. Ništa se ne šalje na poslužitelj.",
+ "privacy": "Vaši dokumenti i profili ostaju na ovom uređaju.",
  "unnamed": "Bez naziva",
  "exporting": "Izrada PDF-a…",
  "iosInstall": "Na iPhoneu: dodirnite Dijeli, zatim „Dodaj na početni zaslon”.",

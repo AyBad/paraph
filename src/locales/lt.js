@@ -58,7 +58,7 @@ export default {
  "thickness": "Storis",
  "edit": "Redaguoti",
  "home": "Pradžia",
- "privacy": "Jūsų dokumentai ir profiliai lieka šiame įrenginyje. Niekas nesiunčiama į serverį.",
+ "privacy": "Jūsų dokumentai ir profiliai lieka šiame įrenginyje.",
  "unnamed": "Be pavadinimo",
  "exporting": "Kuriamas PDF…",
  "iosInstall": "„iPhone“: palieskite Bendrinti, tada „Įtraukti į pradžios ekraną“.",

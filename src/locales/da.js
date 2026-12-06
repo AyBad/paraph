@@ -58,7 +58,7 @@ export default {
  "thickness": "Tykkelse",
  "edit": "Redigér",
  "home": "Hjem",
- "privacy": "Dine dokumenter og profiler bliver på denne enhed. Intet sendes til en server.",
+ "privacy": "Dine dokumenter og profiler bliver på denne enhed.",
  "unnamed": "Unavngivet",
  "exporting": "Opretter PDF…",
  "iosInstall": "På iPhone: tryk på Del og derefter “Føj til hjemmeskærm”.",

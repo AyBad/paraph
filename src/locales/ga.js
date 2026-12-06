@@ -58,7 +58,7 @@ export default {
  "thickness": "Tiús",
  "edit": "Cuir in eagar",
  "home": "Baile",
- "privacy": "Fanann do dhoiciméid agus próifílí ar an ngléas seo. Ní sheoltar aon rud chuig freastalaí.",
+ "privacy": "Fanann do dhoiciméid agus próifílí ar an ngléas seo.",
  "unnamed": "Gan ainm",
  "exporting": "PDF á chruthú…",
  "iosInstall": "Ar iPhone: tapáil Comhroinn, ansin “Cuir le Scáileán Baile”.",

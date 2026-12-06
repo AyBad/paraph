@@ -58,7 +58,7 @@ export default {
  "thickness": "Paksus",
  "edit": "Muuda",
  "home": "Avaleht",
- "privacy": "Sinu dokumendid ja profiilid jäävad sellesse seadmesse. Midagi ei saadeta serverisse.",
+ "privacy": "Sinu dokumendid ja profiilid jäävad sellesse seadmesse.",
  "unnamed": "Nimetu",
  "exporting": "PDF-i loomine…",
  "iosInstall": "iPhone'is: puuduta Jaga ja seejärel „Lisa avakuvale”.",

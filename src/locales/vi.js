@@ -58,7 +58,7 @@ export default {
  "thickness": "Độ dày",
  "edit": "Sửa",
  "home": "Trang chủ",
- "privacy": "Tài liệu và hồ sơ của bạn ở lại trên thiết bị này. Không gì được gửi lên máy chủ.",
+ "privacy": "Tài liệu và hồ sơ của bạn ở lại trên thiết bị này.",
  "unnamed": "Không tên",
  "exporting": "Đang tạo PDF…",
  "iosInstall": "Trên iPhone: chạm Chia sẻ, rồi “Thêm vào MH chính”.",

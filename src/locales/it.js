@@ -58,7 +58,7 @@ export default {
  "thickness": "Spessore",
  "edit": "Modifica",
  "home": "Home",
- "privacy": "I tuoi documenti e profili restano su questo dispositivo. Nulla viene inviato a un server.",
+ "privacy": "I tuoi documenti e profili restano su questo dispositivo.",
  "unnamed": "Senza nome",
  "exporting": "Creazione del PDF…",
  "iosInstall": "Su iPhone: tocca Condividi, poi «Aggiungi alla schermata Home».",
