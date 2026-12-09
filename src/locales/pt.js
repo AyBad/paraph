@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Bloqueie o Paraph com a impressão digital, o rosto ou um código de 4 dígitos. Pode alterar nas Definições.",
  "rateApp": "Avaliar a app",
  "nameTaken": "Este nome de perfil já existe. Escolha outro.",
- "nameRequired": "Dê um nome ao perfil"
+ "nameRequired": "Dê um nome ao perfil",
+ "docOldT": "Formato Word antigo (.doc)",
+ "docOldD": "O Paraph abre ficheiros Word recentes (.docx), PDF e fotos. Este ficheiro usa o antigo formato Word 97-2003 e tem de ser convertido primeiro:",
+ "docOld1": "Abra-o no Word ou no Google Docs no telemóvel.",
+ "docOld2": "Guarde-o em .docx («Guardar como») ou exporte-o para PDF.",
+ "docOld3": "Abra o novo ficheiro com o Paraph."
 };

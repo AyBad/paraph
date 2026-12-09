@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Sperren Sie Paraph mit Fingerabdruck, Gesicht oder einem 4-stelligen Code. Änderbar in den Einstellungen.",
  "rateApp": "App bewerten",
  "nameTaken": "Dieser Profilname existiert bereits. Wählen Sie einen anderen.",
- "nameRequired": "Geben Sie dem Profil einen Namen"
+ "nameRequired": "Geben Sie dem Profil einen Namen",
+ "docOldT": "Altes Word-Format (.doc)",
+ "docOldD": "Paraph öffnet aktuelle Word-Dateien (.docx), PDFs und Fotos. Diese Datei hat das alte Format Word 97-2003 und muss zuerst umgewandelt werden:",
+ "docOld1": "Öffnen Sie sie auf dem Telefon in Word oder Google Docs.",
+ "docOld2": "Speichern Sie sie als .docx („Speichern unter“) oder exportieren Sie sie als PDF.",
+ "docOld3": "Öffnen Sie die neue Datei mit Paraph."
 };

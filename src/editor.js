@@ -24,6 +24,8 @@ function matchField(f) {
   const birth = has(/naiss|birth|dob\b|geburt|nacim|nasc|born|\bne ?\(?e?\)? le\b|\bnee? le\b/);
   if (birth && has(/lieu|place|\bort\b|lugar|luogo|city|ville|town|commune/)) return 'birthPlace';
   if (birth) return 'birthDate';
+  if (has(/^\s*(tel|telephone|phone|portable|mobile|gsm)\b/)) return 'phone'; // "Tél. domicile" is a phone number
+  if (has(/adresse postale|postal address|mailing address/)) return 'fullAddress';
   if (has(/code postal|postal|\bzip\b|\bcp\b|\bplz\b|postcode/)) return 'postalCode';
   if (has(/typ[eo] (de )?(la )?vo[il]e?|street type|\(?avenue,? etc/)) return 'streetType';
   if (has(/extension|bis ter|\bbis\b/)) return null;
@@ -36,7 +38,7 @@ function matchField(f) {
   if (has(/mail|courriel/)) return 'email'; // before the address: "Adresse courriel / e-mail address"
   if (has(/adress|address|domicile|anschrift|direcc|indirizzo|demeurant/)) return 'fullAddress';
   if (has(/nom.*prenom|full ?name|nom complet|soussigne|undersigned|identite|identity/)) return 'fullName';
-  if (has(/pre ?nom|first|given|vorname|nombre|prenome|forename/)) return 'firstName';
+  if (has(/pre ?nom|first|given|vorname|nombre(?! de)|prenome|forename/)) return 'firstName';
   if (has(/phone|\btel\b|telephone|mobile|portable|telef|gsm/)) return 'phone';
   if (has(/horaire/)) return /2$/.test(n.trim()) ? 'minute' : 'hour';
   if (has(/heure|\bhour/)) return 'hour';
@@ -56,6 +58,7 @@ function datePart(f) {
   if (/(annee|year|jahr|ano|\ba|\by)$/.test(short)) return 'y';
   return null;
 }
+const PROPERTY = /\b(bien|immeuble|immobilier|logement|terrain|local|lot|propriete (vendue|achetee)|vehicule|chantier|travaux|biens?)\b/;
 const BUYER = /acheteur|acquereur|buyer|purchaser|nouveau proprietaire|new owner|kaufer|comprador/;
 const SELLER = /vendeur|cedant|seller|ancien proprietaire|former owner|verkaufer|vendedor/;
 
@@ -136,7 +139,7 @@ export async function openEditor({ bytes, name, docId, profiles, profileId, onEx
       // a run of adjacent squares is a comb (character boxes), not a tick box
       boxes = boxes.filter(bx => !boxes.some(o => o !== bx && Math.abs(o.y - bx.y) < 2 && (Math.abs(o.x - (bx.x + bx.w)) < 2.5 || Math.abs(bx.x - (o.x + o.w)) < 2.5)));
     }
-    pagesInfo.push({ page, vp, rotate: page.rotate || 0, el, canvas: el.querySelector('canvas'), layer: el.querySelector('.layer'), s: 1, boxes, hasForm: pf.length > 0 || !!st });
+    pagesInfo.push({ page, vp, rotate: page.rotate || 0, el, canvas: el.querySelector('canvas'), layer: el.querySelector('.layer'), s: 1, boxes, hasForm: pf.length > 0 || !!st, acro: pf.length > 0 });
     for (const z of zones) fields.push({ kind: 'zone', page: i - 1, ...z });
   }
   b.close();
@@ -184,6 +187,68 @@ export async function openEditor({ bytes, name, docId, profiles, profileId, onEx
       if (l.comb >= 2) z.comb = l.comb;
     }
   }
+  /**
+   * "Nom                    Prénoms             " : a label of a known kind followed by an empty space
+   * (questionnaires with no line nor dots to write on). The space up to the next text is the zone.
+   */
+  const BLANK_OTHER = /^(profession|nationalite|situation (familiale|matrimoniale)|employeur|fonction|qualite|occupation|nationality)\b/;
+  function blankZones(pi, items) {
+    if (pagesInfo[pi].acro || !items.length) return;
+    const lines = textLines(items);
+    const right = Math.max(...items.map(it => it.x + it.w));
+    for (const L of lines) {
+      // words of the line grouped in runs (a run ends at a wide gap)
+      const runs = [];
+      for (const it of L.items) {
+        const r = runs[runs.length - 1], gap = r ? it.x - (r.x + r.w) : 1e9;
+        if (r && gap < Math.max(6, it.h * 1.2)) { r.w = it.x + it.w - r.x; r.parts.push(it); r.h = Math.max(r.h, it.h); }
+        else runs.push({ x: it.x, y: it.y, w: it.w, h: it.h, parts: [it] });
+      }
+      // "Lieu de naissance  code postal" set with a short tab: two labels in one run, cut at the widest gap
+      const isLabel = (parts) => { const n = norm(parts.map(it => it.str).join(' ')).replace(/[:*]+\s*$/, '').trim(); return !!n && (!!matchField({ name: '', alt: n }) || BLANK_OTHER.test(n)); };
+      for (let k = 0; k < runs.length; k++) {
+        const r = runs[k]; if (r.parts.length < 2) continue;
+        let best = -1, bg = 6.5;
+        for (let i = 1; i < r.parts.length; i++) { const g = r.parts[i].x - (r.parts[i - 1].x + r.parts[i - 1].w); if (g > bg) { bg = g; best = i; } }
+        if (best < 0 || !isLabel(r.parts.slice(0, best)) || !isLabel(r.parts.slice(best))) continue;
+        const A = r.parts.slice(0, best), B = r.parts.slice(best);
+        const mk = (ps, cut) => ({ x: ps[0].x, y: Math.min(...ps.map(p => p.y)), w: ps[ps.length - 1].x + ps[ps.length - 1].w - ps[0].x, h: Math.max(...ps.map(p => p.h)), parts: ps, cut });
+        runs.splice(k, 1, mk(A, false), mk(B, true));
+      }
+      if (window.__pdbg) window.__pdbg.push({ blankRuns: runs.map(r => [Math.round(r.x), Math.round(r.w), r.parts.map(it => it.str).join('|')]) });
+      runs.forEach((r, k) => {
+        const txt = r.parts.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+        const n = norm(txt).replace(/[:*]+\s*$/, '').trim();
+        if (!n || n.split(' ').length > 4 || txt.length > 40 || /[.!?]$/.test(txt)) return;
+        // an item of a list ("- Photocopie carte d'identité") is not a label
+        if (/^[-–•·*▪➢>]/.test(txt)) return;
+        // a heading in capitals ("ADRESSE DU BIEN ACHETÉ") is a title, not a label
+        if (n.split(' ').length > 2 && txt === txt.toUpperCase()) return;
+        let key = matchField({ name: '', alt: n });
+        if (key === 'fullName' && !/\bnom\b|name/.test(n)) key = null; // "carte d'identité", "Je soussigné" alone
+        if ((!key || key === 'today' || key === 'hour' || key === 'minute') && !BLANK_OTHER.test(n)) return;
+        // a run inside a sentence is not a label: it starts the line or follows a wide gap
+        const prev = runs[k - 1];
+        if (prev && !r.cut && r.x - (prev.x + prev.w) < 18) return;
+        const x0 = r.x + r.w + 5, next = runs[k + 1];
+        const x1 = Math.min(next ? next.x - 8 : right, x0 + 260);
+        if (x1 - x0 < (next ? (next.cut ? 14 : 24) : 40)) return;
+        const yb = r.y + r.h * 0.85, fh = Math.max(12, Math.min(18, r.h * 1.5)), fy = yb - fh + 2;
+        // nothing already there: a line, dots, a box or another zone
+        if (objs.some(o => o.page === pi && o.field && Math.min(o.x + (o.fw ?? o.w), x1) - Math.max(o.x, x0 - 12) > 0 && Math.min((o.fy ?? o.y) + (o.fh ?? o.h), fy + fh) - Math.max(o.fy ?? o.y, fy) > 2)) return;
+        if (pagesInfo[pi].boxes.some(b => b.x > x0 - 4 && b.x < x1 && b.y < fy + fh && b.y + b.h > fy)) return;
+        // a caption printed under a place to write ("Commune" under its line) is not a label
+        if (objs.some(o => o.page === pi && o.field && !o.blank && r.y - ((o.fy ?? o.y) + (o.fh ?? o.h)) > -4 && r.y - ((o.fy ?? o.y) + (o.fh ?? o.h)) < 6 && o.x < r.x + r.w && o.x + (o.fw ?? o.w) > r.x)) return;
+        // a heading of a block of fields ("Adresse" above "N° … Rue …", "Je soussigné(e) :" above "Nom …"):
+        // places to write right under it, already found by their lines or dots
+        if (objs.some(o => o.page === pi && o.field && !o.blank && (o.fy ?? o.y) > fy + fh - 2 && (o.fy ?? o.y) < fy + fh + 24 && o.x < x1 && o.x + (o.fw ?? o.w) > r.x - 20)) return;
+        const z = addZone(pi, x0, fy, x1 - x0, fh, false);
+        z.fixedLabel = txt.replace(/[:*\s]+$/, ''); z.blank = true;
+        // "Lieu de naissance … code postal ___": the postal code of the birth place (not in the profile)
+        if (key === 'postalCode' && prev && /naiss|birth/.test(norm(prev.parts.map(it => it.str).join(' ')))) z.noMatch = true;
+      });
+    }
+  }
   // tick boxes written as a character (Word symbol fonts: ☐, Wingdings ¨ / q / o…)
   const BOX_CH = /^[☐□❑▢◻\uF06F\uF0A8\uF071\uF072\uF070\uF06E]$/;
   function textBoxes(pi, raw) {
@@ -215,6 +280,7 @@ export async function openEditor({ bytes, name, docId, profiles, profileId, onEx
       }
     }
     refineByRow(fieldsAll.filter(o => !o.admin));
+    for (const o of fieldsAll) if (o.noMatch) o.match = null;
     if (window.__pdbg) window.__pdbg.push({ fields: fieldsAll.map(o => [Math.round(o.x), Math.round(o.fy ?? o.y), Math.round(o.fw ?? o.w), o.label, o.caption, o.match, o.admin ? 'ADMIN' : '', o.maxLen]) });
     const textFields = fieldsAll.filter(o => o.type === 'text');
     // 2. dates typed in several boxes on one row (dd | mm | yyyy)
@@ -223,6 +289,13 @@ export async function openEditor({ bytes, name, docId, profiles, profileId, onEx
       for (const o of textFields.filter(x => x.match === key)) {
         if (used.has(o) || o.part) continue;
         let row = textFields.filter(x => x.match === key && !x.part && x.page === o.page && Math.abs(rowY(x) - rowY(o)) < 5).sort((a, c) => a.x - c.x);
+        // only boxes side by side make one date (two persons side by side each have their own date)
+        const chains = [];
+        for (const x of row) {
+          const c = chains[chains.length - 1], pv = c && c[c.length - 1];
+          if (pv && x.x - (pv.x + (pv.fw ?? pv.w)) < 40 && (pv.fw ?? pv.w) < 120) c.push(x); else chains.push([x]);
+        }
+        row = chains.find(c => c.includes(o));
         row.forEach(x => used.add(x));
         // "Né(e) le __ / __ / ____ à ________": a fourth box after the date (label not read) is the place
         if (key === 'birthDate' && row.length > 3 && row.slice(3).every(x => !/\d|le\b/i.test(x.label || ''))) {
@@ -265,7 +338,24 @@ export async function openEditor({ bytes, name, docId, profiles, profileId, onEx
       /^(adresse|coordonn|domicile|contact|address)/i.test(norm(l.text)) &&
       // a heading stands alone: no place to write on its line ("Adresse complète : [..]" is a label, not a heading)
       !objs.some(o => o.field && o.page === pg && (o.fy ?? o.y) - 4 < l.cy && (o.fy ?? o.y) + (o.fh ?? o.h) + 4 > l.cy));
-    const list = objs.filter(o => o.field && o.match).sort((a, b) => a.page - b.page || Math.round(rowY(a) / 6) - Math.round(rowY(b) / 6) || a.x - b.x);
+    // two persons side by side ("Acquéreur 1 | Acquéreur 2"): rows where the same value is asked twice, left and right
+    const matched = objs.filter(o => o.field && o.match);
+    for (const o of matched) { delete o.col; delete o.band; }
+    for (const pi of pagesInfo) delete pi.colMid;
+    for (let pg = 0; pg < pagesInfo.length; pg++) {
+      const on = matched.filter(o => o.page === pg && o.type === 'text' && !SKIP.has(o.match));
+      const pairs = [];
+      for (const a of on) for (const b of on) if (a !== b && a.match === b.match && Math.abs(rowY(a) - rowY(b)) < 5 && b.x > a.x + (a.fw ?? a.w) - 2 && b.x - a.x > 150 && !pairs.some(p => p[0] === a || p[1] === b)) pairs.push([a, b]);
+      if (pairs.length < 3) continue;
+      // the dividing line lies between the left persons' fields and the right persons' ones
+      const mid = (Math.max(...pairs.map(p => p[0].x)) + Math.min(...pairs.map(p => p[1].x))) / 2;
+      if (pairs.some(p => p[0].x >= mid || p[1].x < mid)) continue;
+      pagesInfo[pg].colMid = mid;
+      const y0 = Math.min(...pairs.map(p => rowY(p[0]))) - 15, y1 = Math.max(...pairs.map(p => rowY(p[0]))) + 40;
+      for (const o of matched.filter(o => o.page === pg && rowY(o) > y0 && rowY(o) < y1)) { o.band = y0; o.col = o.x >= mid ? 1 : 0; }
+    }
+    const sortY = (o) => o.band !== undefined ? o.band : rowY(o);
+    const list = matched.sort((a, b) => a.page - b.page || Math.round(sortY(a) / 6) - Math.round(sortY(b) / 6) || (a.col ?? 0) - (b.col ?? 0) || Math.round(rowY(a) / 6) - Math.round(rowY(b) / 6) || a.x - b.x);
     sections = []; let cur = null;
     const headingBetween = (pg, y0, y1) => (pageText[pg]?.lines || []).some(l => l.cy > y0 + 2 && l.cy < y1 - 2 && l.text.length >= 12 &&
       !objs.some(o => o.field && o.page === pg && Math.abs(rowY(o) - l.cy) < 6));
@@ -273,10 +363,10 @@ export async function openEditor({ bytes, name, docId, profiles, profileId, onEx
       if (SKIP.has(o.match)) continue;
       const key = o.match + (o.part || '') + (o.match === 'sex' ? o.val : '');
       const top = o.fy ?? o.y;
-      const brk = !cur || cur.keys.has(key) || (o.role && cur.role && o.role !== cur.role) ||
+      const brk = !cur || cur.keys.has(key) || (o.role && cur.role && o.role !== cur.role) || (o.col ?? -1) !== (cur.col ?? -1) ||
         (IDENT.has(o.match) && cur.n >= 3 && (o.page !== cur.page || headingBetween(o.page, cur.last, top))) ||
         (ADDR.has(o.match) && cur.n >= 2 && [...cur.keys].some(k => IDENT.has(k.replace(/[dmy]$/, ''))) && addrHeading(o.page, cur.last - 20, top));
-      if (brk) { cur = { id: sections.length, keys: new Set(), role: o.role || null, page: o.page, top, n: 0, last: top }; sections.push(cur); }
+      if (brk) { cur = { id: sections.length, keys: new Set(), role: o.role || null, page: o.page, top, n: 0, last: top, col: o.col }; sections.push(cur); }
       cur.keys.add(key); cur.n++; cur.last = Math.max(cur.last, top + (o.fh ?? o.h)); cur.page = o.page;
       if (!cur.role && o.role) cur.role = o.role;
       o.section = cur.id;
@@ -296,7 +386,10 @@ export async function openEditor({ bytes, name, docId, profiles, profileId, onEx
       if (sct.role) title = t(sct.role === 'seller' ? 'roleA' : 'roleB');
       else if (num && list.some(o => o !== first && o.section !== sct.id && /(?:^|\s)\d\s*:?\s*$/.test(o.label || ''))) title = `${t('profile')} ${num}`;
       else if (first) {
-        const fx0 = first.x - 170, fx1 = first.x + (first.fw ?? first.w) + 20;
+        let fx0 = first.x - 170, fx1 = first.x + (first.fw ?? first.w) + 20;
+        // two persons side by side: the heading of this column only
+        const cm = pagesInfo[first.page].colMid;
+        if (sct.col === 0 && cm) fx1 = Math.min(fx1, cm); else if (sct.col === 1 && cm) fx0 = Math.max(fx0, cm);
         const near = (l) => { const its = l.items.filter(i => i.x + i.w > fx0 && i.x < fx1); return its.length ? { ...l, text: its.map(i => i.str).join(' ').replace(/\s+/g, ' ').trim() } : null; };
         const lines = (pageText[first.page]?.lines || []).map(near).filter(Boolean).filter(l => l.cy < (first.fy ?? first.y) - 1 && l.cy > (first.fy ?? first.y) - 90 && l.text.length > 3 &&
           !objs.some(o => o.field && o.type === 'text' && o.page === first.page && Math.abs(rowY(o) - l.cy) < 6));
@@ -316,10 +409,20 @@ export async function openEditor({ bytes, name, docId, profiles, profileId, onEx
       if (!title) title = `${t('profile')} ${i + 1}`;
       if (title.length > 48) title = title.slice(0, 46) + '…';
       sct.title = title; sct.group = sct.role || sct.role2 || roleOf(title) || norm(title);
+      // "Acquéreur 1" / "Acquéreur 2": two different persons even with the same role
+      if (/\d\s*$/.test(title) && sct.col !== undefined) sct.group = norm(title);
     });
+    if (window.__pdbg) window.__pdbg.push({ secs: sections.map(x => [x.id, x.title, x.group, x.col]), secOf: list.map(o => [o.match, Math.round(o.x), Math.round(rowY(o)), o.section, o.col]) });
     // an address part without any name (shared address of the household): filled with the first person's profile
     sections.forEach((sct, i) => {
-      if (i && !list.some(o => o.section === sct.id && IDENT.has(o.match))) { sct.group = sections[0].group; sct.title = sections[0].title; }
+      // the address of the property / vehicle is not the person's: it stays a part of its own (not filled by default)
+      if (i && PROPERTY.test(norm(sct.title)) && !list.some(o => o.section === sct.id && IDENT.has(o.match))) { sct.group = 'property:' + norm(sct.title); return; }
+      if (i && !list.some(o => o.section === sct.id && IDENT.has(o.match))) {
+        // in a two-column form, the person of the same column
+        const same = sct.col !== undefined && sections.slice(0, i).reverse().find(x => x.col === sct.col && list.some(o => o.section === x.id && IDENT.has(o.match)));
+        const ref = same || sections[0];
+        sct.group = ref.group; sct.title = ref.title;
+      }
     });
   }
 
@@ -329,7 +432,7 @@ export async function openEditor({ bytes, name, docId, profiles, profileId, onEx
       if (!initialObjs) textBoxes(pi, raw);
       const { text: items, leaders } = splitLeaders(raw);
       pageText[pi] = { items, lines: textLines(items), ocr: false };
-      if (!initialObjs) leaderZones(pi, leaders);
+      if (!initialObjs) { leaderZones(pi, leaders); blankZones(pi, items); }
       if (items.length) { attachLabels(objs.filter(o => o.field && o.page === pi), items); markAdmin(objs.filter(o => o.field && o.page === pi), pageText[pi].lines); validateZones(pi, items); }
     }
   }

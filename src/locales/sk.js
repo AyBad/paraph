@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Zamknite Paraph odtlačkom prsta, tvárou alebo 4-miestnym kódom. Zmeníte v Nastaveniach.",
  "rateApp": "Ohodnotiť aplikáciu",
  "nameTaken": "Tento názov profilu už existuje. Zvoľte iný.",
- "nameRequired": "Pomenujte profil"
+ "nameRequired": "Pomenujte profil",
+ "docOldT": "Starý formát Word (.doc)",
+ "docOldD": "Paraph otvára novšie súbory Word (.docx), PDF a fotografie. Tento súbor má starý formát Word 97-2003 a treba ho najprv previesť:",
+ "docOld1": "Otvorte ho v telefóne vo Worde alebo v Dokumentoch Google.",
+ "docOld2": "Uložte ho ako .docx („Uložiť ako“) alebo ho exportujte do PDF.",
+ "docOld3": "Otvorte nový súbor v Paraph."
 };

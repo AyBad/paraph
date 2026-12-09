@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "指紋・顔認証または 4 桁のコードで Paraph をロックします。設定で変更できます。",
  "rateApp": "アプリを評価",
  "nameTaken": "このプロフィール名は既に使われています。別の名前にしてください。",
- "nameRequired": "プロフィールに名前を付けてください"
+ "nameRequired": "プロフィールに名前を付けてください",
+ "docOldT": "古い Word 形式（.doc）",
+ "docOldD": "Paraph は新しい Word ファイル（.docx）、PDF、写真を開けます。このファイルは古い Word 97-2003 形式のため、先に変換が必要です：",
+ "docOld1": "スマートフォンの Word または Google ドキュメントで開きます。",
+ "docOld2": ".docx で保存（「名前を付けて保存」）するか、PDF に書き出します。",
+ "docOld3": "新しいファイルを Paraph で開きます。"
 };

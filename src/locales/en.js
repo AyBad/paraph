@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Lock Paraph with your fingerprint, your face or a 4-digit code. You can change it in Settings.",
  "rateApp": "Rate the app",
  "nameTaken": "This profile name already exists. Choose another one.",
- "nameRequired": "Give the profile a name"
+ "nameRequired": "Give the profile a name",
+ "docOldT": "Old Word format (.doc)",
+ "docOldD": "Paraph opens recent Word files (.docx), PDFs and photos. This file uses the old Word 97-2003 format and must be converted first:",
+ "docOld1": "Open it in Word or Google Docs on your phone.",
+ "docOld2": "Save it as .docx (\"Save as\") or export it as PDF.",
+ "docOld3": "Open the new file with Paraph."
 };

@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Lås Paraph med fingeravtryck, ansikte eller en 4-siffrig kod. Ändras i Inställningar.",
  "rateApp": "Betygsätt appen",
  "nameTaken": "Profilnamnet finns redan. Välj ett annat.",
- "nameRequired": "Ge profilen ett namn"
+ "nameRequired": "Ge profilen ett namn",
+ "docOldT": "Gammalt Word-format (.doc)",
+ "docOldD": "Paraph öppnar nyare Word-filer (.docx), PDF:er och foton. Den här filen har det gamla formatet Word 97-2003 och måste konverteras först:",
+ "docOld1": "Öppna den i Word eller Google Dokument på telefonen.",
+ "docOld2": "Spara den som .docx (”Spara som”) eller exportera den som PDF.",
+ "docOld3": "Öppna den nya filen med Paraph."
 };

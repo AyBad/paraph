@@ -19,7 +19,10 @@ const MIN = {
   'pdf-sans-champs-note-de-frais-tableau.pdf': [6, 3],
   'word-attestation-employeur-soulignes.docx': [20, 11],
   'word-autorisation-parentale.docx': [18, 6],
-  'word-bulletin-adhesion-tableaux.docx': [14, 11]
+  'word-bulletin-adhesion-tableaux.docx': [14, 11],
+  // labels followed by a blank space, two persons side by side
+  'pdf-sans-champs-questionnaire-deux-colonnes.pdf': [24, 6],
+  'word-questionnaire-deux-colonnes.docx': [18, 5]
 };
 
 for (const file of sampleFiles()) {

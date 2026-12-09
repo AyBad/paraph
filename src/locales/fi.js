@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Lukitse Paraph sormenjäljellä, kasvoilla tai 4-numeroisella koodilla. Muutettavissa asetuksissa.",
  "rateApp": "Arvioi sovellus",
  "nameTaken": "Profiilin nimi on jo käytössä. Valitse toinen.",
- "nameRequired": "Anna profiilille nimi"
+ "nameRequired": "Anna profiilille nimi",
+ "docOldT": "Vanha Word-muoto (.doc)",
+ "docOldD": "Paraph avaa uudet Word-tiedostot (.docx), PDF-tiedostot ja valokuvat. Tämä tiedosto on vanhassa Word 97-2003 -muodossa, joten se on ensin muunnettava:",
+ "docOld1": "Avaa se puhelimessa Wordissa tai Google Docsissa.",
+ "docOld2": "Tallenna se .docx-muotoon (”Tallenna nimellä”) tai vie se PDF-muotoon.",
+ "docOld3": "Avaa uusi tiedosto Paraphilla."
 };

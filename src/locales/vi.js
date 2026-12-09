@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Khóa Paraph bằng vân tay, khuôn mặt hoặc mã 4 số. Có thể đổi trong Cài đặt.",
  "rateApp": "Đánh giá ứng dụng",
  "nameTaken": "Tên hồ sơ này đã tồn tại. Hãy chọn tên khác.",
- "nameRequired": "Hãy đặt tên cho hồ sơ"
+ "nameRequired": "Hãy đặt tên cho hồ sơ",
+ "docOldT": "Định dạng Word cũ (.doc)",
+ "docOldD": "Paraph mở được tệp Word mới (.docx), PDF và ảnh. Tệp này dùng định dạng Word 97-2003 cũ và cần chuyển đổi trước:",
+ "docOld1": "Mở tệp trong Word hoặc Google Tài liệu trên điện thoại.",
+ "docOld2": "Lưu dưới dạng .docx («Lưu thành») hoặc xuất ra PDF.",
+ "docOld3": "Mở tệp mới bằng Paraph."
 };

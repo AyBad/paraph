@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Verrouillez Paraph avec votre empreinte, votre visage ou un code à 4 chiffres. Modifiable dans les Paramètres.",
  "rateApp": "Noter l'application",
  "nameTaken": "Ce nom de profil existe déjà. Choisissez-en un autre.",
- "nameRequired": "Donnez un nom au profil"
+ "nameRequired": "Donnez un nom au profil",
+ "docOldT": "Ancien format Word (.doc)",
+ "docOldD": "Paraph ouvre les fichiers Word récents (.docx), les PDF et les photos. Ce fichier est à l'ancien format Word 97-2003, qu'il faut d'abord convertir :",
+ "docOld1": "Ouvrez-le dans Word ou Google Docs sur votre téléphone.",
+ "docOld2": "Enregistrez-le en .docx (« Enregistrer sous ») ou exportez-le en PDF.",
+ "docOld3": "Ouvrez ce nouveau fichier avec Paraph."
 };

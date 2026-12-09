@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Vergrendel Paraph met je vingerafdruk, gezicht of een 4-cijferige code. Wijzigen kan in Instellingen.",
  "rateApp": "App beoordelen",
  "nameTaken": "Deze profielnaam bestaat al. Kies een andere.",
- "nameRequired": "Geef het profiel een naam"
+ "nameRequired": "Geef het profiel een naam",
+ "docOldT": "Oud Word-formaat (.doc)",
+ "docOldD": "Paraph opent recente Word-bestanden (.docx), pdf's en foto's. Dit bestand heeft het oude formaat Word 97-2003 en moet eerst worden omgezet:",
+ "docOld1": "Open het in Word of Google Docs op uw telefoon.",
+ "docOld2": "Sla het op als .docx (‘Opslaan als’) of exporteer het als pdf.",
+ "docOld3": "Open het nieuwe bestand met Paraph."
 };

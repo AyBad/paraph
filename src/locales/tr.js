@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Paraph'ı parmak izi, yüz veya 4 haneli kodla kilitleyin. Ayarlar'dan değiştirebilirsiniz.",
  "rateApp": "Uygulamayı değerlendir",
  "nameTaken": "Bu profil adı zaten var. Başka bir ad seçin.",
- "nameRequired": "Profile bir ad verin"
+ "nameRequired": "Profile bir ad verin",
+ "docOldT": "Eski Word biçimi (.doc)",
+ "docOldD": "Paraph yeni Word dosyalarını (.docx), PDF'leri ve fotoğrafları açar. Bu dosya eski Word 97-2003 biçiminde; önce dönüştürülmesi gerekir:",
+ "docOld1": "Telefonunuzda Word veya Google Dokümanlar ile açın.",
+ "docOld2": ".docx olarak kaydedin (\"Farklı kaydet\") veya PDF olarak dışa aktarın.",
+ "docOld3": "Yeni dosyayı Paraph ile açın."
 };

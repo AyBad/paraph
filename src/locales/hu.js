@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Zárolja a Paraph-ot ujjlenyomattal, arccal vagy 4 jegyű kóddal. A Beállításokban módosítható.",
  "rateApp": "Értékelje az alkalmazást",
  "nameTaken": "Ez a profilnév már létezik. Válasszon másikat.",
- "nameRequired": "Adjon nevet a profilnak"
+ "nameRequired": "Adjon nevet a profilnak",
+ "docOldT": "Régi Word-formátum (.doc)",
+ "docOldD": "A Paraph az új Word-fájlokat (.docx), a PDF-eket és a fotókat nyitja meg. Ez a fájl a régi Word 97-2003 formátumú, ezért előbb át kell alakítani:",
+ "docOld1": "Nyissa meg a telefonon a Wordben vagy a Google Dokumentumokban.",
+ "docOld2": "Mentse .docx formátumban („Mentés másként”), vagy exportálja PDF-be.",
+ "docOld3": "Nyissa meg az új fájlt a Paraphfal."
 };

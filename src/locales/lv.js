@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Bloķējiet Paraph ar pirksta nospiedumu, seju vai 4 ciparu kodu. Maināms iestatījumos.",
  "rateApp": "Novērtējiet lietotni",
  "nameTaken": "Šāds profila nosaukums jau pastāv. Izvēlieties citu.",
- "nameRequired": "Piešķiriet profilam nosaukumu"
+ "nameRequired": "Piešķiriet profilam nosaukumu",
+ "docOldT": "Vecs Word formāts (.doc)",
+ "docOldD": "Paraph atver jaunākus Word failus (.docx), PDF un fotoattēlus. Šis fails ir vecajā Word 97-2003 formātā, tāpēc vispirms tas jāpārveido:",
+ "docOld1": "Atveriet to tālrunī programmā Word vai Google dokumentos.",
+ "docOld2": "Saglabājiet to kā .docx (“Saglabāt kā”) vai eksportējiet PDF formātā.",
+ "docOld3": "Atveriet jauno failu ar Paraph."
 };

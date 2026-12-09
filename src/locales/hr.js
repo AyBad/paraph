@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Zaključajte Paraph otiskom prsta, licem ili kodom od 4 znamenke. Mijenja se u Postavkama.",
  "rateApp": "Ocijenite aplikaciju",
  "nameTaken": "Taj naziv profila već postoji. Odaberite drugi.",
- "nameRequired": "Dajte profilu naziv"
+ "nameRequired": "Dajte profilu naziv",
+ "docOldT": "Stari Word format (.doc)",
+ "docOldD": "Paraph otvara novije Word datoteke (.docx), PDF-ove i fotografije. Ova je datoteka u starom formatu Word 97-2003 i najprije je treba pretvoriti:",
+ "docOld1": "Otvorite je u Wordu ili Google dokumentima na telefonu.",
+ "docOld2": "Spremite je kao .docx („Spremi kao”) ili je izvezite u PDF.",
+ "docOld3": "Novu datoteku otvorite u Paraphu."
 };

@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Kunci Paraph dengan sidik jari, wajah, atau kode 4 digit. Dapat diubah di Pengaturan.",
  "rateApp": "Beri nilai aplikasi",
  "nameTaken": "Nama profil ini sudah ada. Pilih nama lain.",
- "nameRequired": "Beri nama profil"
+ "nameRequired": "Beri nama profil",
+ "docOldT": "Format Word lama (.doc)",
+ "docOldD": "Paraph membuka file Word baru (.docx), PDF, dan foto. File ini memakai format lama Word 97-2003 dan harus dikonversi dulu:",
+ "docOld1": "Buka di Word atau Google Dokumen di ponsel.",
+ "docOld2": "Simpan sebagai .docx (\"Simpan sebagai\") atau ekspor ke PDF.",
+ "docOld3": "Buka file baru itu dengan Paraph."
 };
