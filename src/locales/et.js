@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Lukustage Paraph sõrmejälje, näo või 4-kohalise koodiga. Muudetav seadetes.",
  "rateApp": "Hinda rakendust",
  "nameTaken": "Selline profiilinimi on juba olemas. Valige teine.",
- "nameRequired": "Andke profiilile nimi"
+ "nameRequired": "Andke profiilile nimi",
+ "docOldT": "Vana Wordi vorming (.doc)",
+ "docOldD": "Paraph avab uuemaid Wordi faile (.docx), PDF-e ja fotosid. See fail on vanas Word 97-2003 vormingus ja tuleb esmalt teisendada:",
+ "docOld1": "Avage see telefonis Wordis või Google Docsis.",
+ "docOld2": "Salvestage see .docx-vormingus („Salvesta nimega”) või eksportige PDF-iks.",
+ "docOld3": "Avage uus fail Paraphiga."
 };

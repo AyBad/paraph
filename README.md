@@ -45,6 +45,7 @@ Dans VS Code, l'onglet **Tests** (fiole) liste aussi chaque test avec un bouton 
 ### Tests automatiques (`tests/`)
 - `startup.spec.js` : animation de démarrage, délai de 10 min, menu.
 - `profiles.spec.js` : nom unique, nom vide, 5 profils gratuits.
+- `doc-ancien.spec.js` : fichier Word 97-2003 (.doc) → explication pour le convertir.
 - `forms.spec.js` : chaque formulaire de `samples/formulaires/` est ouvert, rempli, enregistré et téléchargé ; le fichier produit est vérifié. Les minimums de zones détectées sont dans `MIN`.
 - `languages.spec.js` : les 39 langues (aucun texte manquant, sens d'écriture).
 

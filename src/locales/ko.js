@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "지문, 얼굴 또는 4자리 코드로 Paraph를 잠급니다. 설정에서 바꿀 수 있습니다.",
  "rateApp": "앱 평가하기",
  "nameTaken": "이미 있는 프로필 이름입니다. 다른 이름을 선택하세요.",
- "nameRequired": "프로필 이름을 입력하세요"
+ "nameRequired": "프로필 이름을 입력하세요",
+ "docOldT": "이전 Word 형식(.doc)",
+ "docOldD": "Paraph는 최신 Word 파일(.docx), PDF, 사진을 열 수 있습니다. 이 파일은 이전 Word 97-2003 형식이므로 먼저 변환해야 합니다.",
+ "docOld1": "휴대폰의 Word 또는 Google 문서에서 여세요.",
+ "docOld2": ".docx로 저장(‘다른 이름으로 저장’)하거나 PDF로 내보내세요.",
+ "docOld3": "새 파일을 Paraph로 여세요."
 };

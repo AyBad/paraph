@@ -239,6 +239,8 @@ export function refineByRow(fields) {
     }
     // "Date de naissance [..] Ville [....]": the town of birth
     if (row.some(o => o.match === 'birthDate')) for (const o of row) if (o.match === 'city') o.match = 'birthPlace';
+    // "Lieu de naissance [..] code postal [..]": the postal code of the birth place is not in the profile
+    if (row.some(o => o.match === 'birthPlace' || o.match === 'birthDate')) for (const o of row) if (o.match === 'postalCode' && /naiss|birth/i.test(row.map(x => x.label || '').join(' ')) ) o.match = null;
     // "[n°] [ext] [type] [nom]": a long box ending the row after a street type is the street name
     for (let i = 0; i < row.length - 1; i++) if (row[i].match === 'streetType' && !row[i + 1].match) row[i + 1].match = 'streetName';
     for (let i = 1; i < row.length; i++) {

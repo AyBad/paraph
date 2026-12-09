@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Blocați Paraph cu amprenta, fața sau un cod din 4 cifre. Se poate schimba în Setări.",
  "rateApp": "Evaluați aplicația",
  "nameTaken": "Acest nume de profil există deja. Alegeți altul.",
- "nameRequired": "Dați un nume profilului"
+ "nameRequired": "Dați un nume profilului",
+ "docOldT": "Format Word vechi (.doc)",
+ "docOldD": "Paraph deschide fișiere Word recente (.docx), PDF-uri și fotografii. Acest fișier are vechiul format Word 97-2003 și trebuie mai întâi convertit:",
+ "docOld1": "Deschideți-l în Word sau Google Docs pe telefon.",
+ "docOld2": "Salvați-l ca .docx („Salvare ca”) sau exportați-l în PDF.",
+ "docOld3": "Deschideți noul fișier cu Paraph."
 };

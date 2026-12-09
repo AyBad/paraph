@@ -393,7 +393,7 @@ async function home() {
     </header>
     <div class="open-row">
       <label class="open-card">
-        <input type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*" hidden class="file">
+        <input type="file" accept=".pdf,.docx,.doc,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/*" hidden class="file">
         <div class="open-ic">${ICON.plus}</div>
         <div><b>${t('open')}</b><span>${t('openHint')}</span></div>
       </label>
@@ -506,8 +506,17 @@ async function startFile(file) {
     openNew(bytes, file.name);
   } catch (e) {
     b.close(); console.error(e);
-    toast(e.message === 'doc' ? t('errDoc') : t('err'));
+    if (e.message === 'doc') return oldWordHelp(file.name);
+    toast(t('err'));
   }
+}
+
+/** a Word 97-2003 file (.doc): explain how to turn it into a file Paraph can open */
+function oldWordHelp(name) {
+  const m = modal(`<h2>${t('docOldT')}</h2><p class="muted">${esc(name || '')}</p><p>${t('docOldD')}</p>
+    <ol class="steps"><li>${t('docOld1')}</li><li>${t('docOld2')}</li><li>${t('docOld3')}</li></ol>
+    <div class="row end"><button class="btn primary ok">OK</button></div>`);
+  m.el.querySelector('.ok').onclick = m.close;
 }
 
 /** a newly imported file opens directly in edit mode */

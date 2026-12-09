@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Zablokuj Paraph odciskiem palca, twarzą lub 4-cyfrowym kodem. Zmienisz to w Ustawieniach.",
  "rateApp": "Oceń aplikację",
  "nameTaken": "Ta nazwa profilu już istnieje. Wybierz inną.",
- "nameRequired": "Nadaj profilowi nazwę"
+ "nameRequired": "Nadaj profilowi nazwę",
+ "docOldT": "Stary format Word (.doc)",
+ "docOldD": "Paraph otwiera nowe pliki Word (.docx), PDF i zdjęcia. Ten plik ma stary format Word 97-2003 i trzeba go najpierw przekonwertować:",
+ "docOld1": "Otwórz go w Word lub Dokumentach Google na telefonie.",
+ "docOld2": "Zapisz jako .docx („Zapisz jako”) lub wyeksportuj do PDF.",
+ "docOld3": "Otwórz nowy plik w Paraph."
 };

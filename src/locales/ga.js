@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Cuir Paraph faoi ghlas le do mhéarlorg, d'aghaidh nó cód 4 dhigit. Is féidir é a athrú sna Socruithe.",
  "rateApp": "Rátáil an aip",
  "nameTaken": "Tá an t-ainm próifíle seo ann cheana. Roghnaigh ceann eile.",
- "nameRequired": "Tabhair ainm don phróifíl"
+ "nameRequired": "Tabhair ainm don phróifíl",
+ "docOldT": "Seanfhormáid Word (.doc)",
+ "docOldD": "Osclaíonn Paraph comhaid Word nua (.docx), PDFanna agus grianghraif. Tá an comhad seo sa seanfhormáid Word 97-2003 agus ní mór é a thiontú ar dtús:",
+ "docOld1": "Oscail é in Word nó i Google Docs ar do ghuthán.",
+ "docOld2": "Sábháil é mar .docx (\"Sábháil mar\") nó easpórtáil é mar PDF.",
+ "docOld3": "Oscail an comhad nua le Paraph."
 };

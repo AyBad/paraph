@@ -11,7 +11,9 @@ export async function fileToPdfBytes(file, onStatus) {
   const ext = name.split('.').pop().toLowerCase();
   const buf = new Uint8Array(await file.arrayBuffer());
   if (ext === 'pdf' || file.type === 'application/pdf') return buf;
-  if (ext === 'doc') throw new Error('doc');
+  // old Word format (Word 97-2003, binary "compound file"): cannot be read here
+  const ole = buf.length > 8 && buf[0] === 0xD0 && buf[1] === 0xCF && buf[2] === 0x11 && buf[3] === 0xE0;
+  if (ext === 'doc' || ext === 'dot' || file.type === 'application/msword' || ole) throw new Error('doc');
   if (ext === 'docx' || ext === 'odt' && false) {
     onStatus && onStatus('convert');
     return docxToPdf(file);
@@ -99,6 +101,16 @@ function docxLayout(sec) {
   // tables: an empty cell with a label on its left (or a header row above) = a place to write;
   // a run of small empty cells = character boxes (date, n° of social security, phone…)
   const txt = (c) => c.textContent.replace(/[\s\u00a0]/g, '');
+  // a narrow column left empty in every row only separates two columns of the layout
+  const spacers = new Set();
+  for (const tb of sec.querySelectorAll('table')) {
+    const rows = [...tb.rows].map(r => [...r.children].filter(c => /^T[DH]$/.test(c.tagName)));
+    const n = Math.max(0, ...rows.map(r => r.length));
+    for (let i = 0; i < n; i++) {
+      const col = rows.map(r => r[i]).filter(Boolean);
+      if (col.length === rows.length && col.every(c => !txt(c) && !c.querySelector('img') && c.getBoundingClientRect().width < 34)) col.forEach(c => spacers.add(c));
+    }
+  }
   for (const tr of sec.querySelectorAll('tr')) {
     const cells = [...tr.children].filter(c => /^T[DH]$/.test(c.tagName));
     const prev = tr.previousElementSibling, prevCells = prev ? [...prev.children].filter(c => /^T[DH]$/.test(c.tagName)) : [];
@@ -124,12 +136,17 @@ function docxLayout(sec) {
       run = [];
     };
     for (const td of cells) {
+      if (spacers.has(td)) { flush(); leftLabel = ''; continue; }
       if (txt(td) || td.querySelector('img')) { flush(); leftLabel = td.textContent.trim(); continue; }
       const r = td.getBoundingClientRect();
       if (r.height < 12 || r.width < 6) continue;
       const header = headerOf(r);
       if (!leftLabel && !header) { flush(); continue; } // empty cell of the label column
-      if (r.width < 34) { run.push(r); continue; }
+      if (r.width < 34) {
+        // a narrow and tall empty cell is the gap between two columns of the layout, not a box
+        if (r.height > 40) { flush(); continue; }
+        run.push(r); continue;
+      }
       flush();
       zones.push([...rel({ left: r.left + 3, top: r.top + 2, width: r.width - 6, height: r.height - 4 }), leftLabel ? '' : header]);
     }

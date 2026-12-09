@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Užrakinkite Paraph piršto atspaudu, veidu arba 4 skaitmenų kodu. Keičiama nustatymuose.",
  "rateApp": "Įvertinkite programėlę",
  "nameTaken": "Toks profilio pavadinimas jau yra. Pasirinkite kitą.",
- "nameRequired": "Suteikite profiliui pavadinimą"
+ "nameRequired": "Suteikite profiliui pavadinimą",
+ "docOldT": "Senas Word formatas (.doc)",
+ "docOldD": "Paraph atidaro naujesnius Word failus (.docx), PDF ir nuotraukas. Šis failas yra senu Word 97-2003 formatu, todėl pirmiausia jį reikia konvertuoti:",
+ "docOld1": "Atidarykite jį telefone su Word arba „Google“ dokumentais.",
+ "docOld2": "Išsaugokite jį kaip .docx („Įrašyti kaip“) arba eksportuokite į PDF.",
+ "docOld3": "Atidarykite naują failą su Paraph."
 };

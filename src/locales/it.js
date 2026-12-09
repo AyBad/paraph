@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Blocca Paraph con impronta, volto o un codice di 4 cifre. Modificabile nelle Impostazioni.",
  "rateApp": "Valuta l'app",
  "nameTaken": "Questo nome di profilo esiste già. Scegline un altro.",
- "nameRequired": "Dai un nome al profilo"
+ "nameRequired": "Dai un nome al profilo",
+ "docOldT": "Vecchio formato Word (.doc)",
+ "docOldD": "Paraph apre i file Word recenti (.docx), i PDF e le foto. Questo file usa il vecchio formato Word 97-2003 e va prima convertito:",
+ "docOld1": "Aprilo in Word o Google Documenti sul telefono.",
+ "docOld2": "Salvalo in .docx («Salva con nome») o esportalo in PDF.",
+ "docOld3": "Apri il nuovo file con Paraph."
 };

@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "使用指纹、面容或 4 位数字码锁定 Paraph，可在设置中更改。",
  "rateApp": "为应用评分",
  "nameTaken": "该资料名称已存在，请换一个。",
- "nameRequired": "请为资料命名"
+ "nameRequired": "请为资料命名",
+ "docOldT": "旧版 Word 格式（.doc）",
+ "docOldD": "Paraph 可打开新版 Word 文件（.docx）、PDF 和照片。此文件为旧版 Word 97-2003 格式，需要先转换：",
+ "docOld1": "在手机上用 Word 或 Google 文档打开它。",
+ "docOld2": "将其另存为 .docx（“另存为”）或导出为 PDF。",
+ "docOld3": "用 Paraph 打开新文件。"
 };

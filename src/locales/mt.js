@@ -202,5 +202,10 @@ export default {
  "lockOfferD": "Sakkar Paraph bil-marka tas-swaba', il-wiċċ jew kodiċi ta' 4 ċifri. Jinbidel fis-Settings.",
  "rateApp": "Ivvaluta l-app",
  "nameTaken": "Dan l-isem tal-profil diġà jeżisti. Agħżel ieħor.",
- "nameRequired": "Agħti isem lill-profil"
+ "nameRequired": "Agħti isem lill-profil",
+ "docOldT": "Format qadim ta' Word (.doc)",
+ "docOldD": "Paraph jiftaħ fajls ġodda ta' Word (.docx), PDFs u ritratti. Dan il-fajl huwa fil-format qadim Word 97-2003 u jeħtieġ jiġi kkonvertit l-ewwel:",
+ "docOld1": "Iftaħ fil-Word jew f'Google Docs fuq it-telefon.",
+ "docOld2": "Issejvjah bħala .docx (\"Save as\") jew esportah bħala PDF.",
+ "docOld3": "Iftaħ il-fajl il-ġdid b'Paraph."
 };
