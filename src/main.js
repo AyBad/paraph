@@ -86,6 +86,8 @@ async function init() {
   noteFirstUse();
   // the lock is put in place under the opening screen, so nothing shows in between
   if (await lockMode()) lockScreen();
+  // the file sent with "Open with Paraph" is read at once (the permission to read it does not last)
+  if (native) grabIncoming();
   if ('serviceWorker' in navigator && !native && location.protocol === 'https:') {
     navigator.serviceWorker.register('./sw.js').catch(() => { });
   }
@@ -104,25 +106,46 @@ async function init() {
       App.addListener('resume', async () => {
         // back from the lock screen: the keyboard is gone, the page gets its full height again
         kbOpen = false; setKbSpace(0);
-        if (away && Date.now() - away > 60000 && await lockMode() && !document.querySelector('.lock')) await lockScreen();
+        if (away && Date.now() - away > 60000 && await lockMode() && !document.querySelector('.lock')) lockScreen();
         checkIncoming();
       });
     }).catch(() => { });
     try { IncomingFile.addListener('incoming', () => checkIncoming()); } catch { }
   }
-  if (!(await store.isOnboarded())) onboarding(); else home();
+  // the home screen is fully drawn before a received file opens, so it cannot be drawn over the document
+  if (!(await store.isOnboarded())) onboarding(); else await home();
+  appReady = true;
   await endSplash();
   checkIncoming();
 }
 
-async function checkIncoming() {
-  if (!native) return;
+// ---------------- FILE RECEIVED FROM ANOTHER APP ("Open with" / "Share") ----------------
+let appReady = false, incomingFile = null, incomingRun = null;
+/** read the file Android handed over (once), and keep it until it can be opened */
+async function grabIncoming() {
   try {
     const r = await IncomingFile.consume();
-    if (!r || !r.data) return;
+    if (!r || !r.data) return false;
     const bin = atob(r.data); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    startFile(new File([u], r.name || 'document.pdf', { type: r.mime || 'application/pdf' }));
-  } catch (e) { console.warn('incoming', e); }
+    incomingFile = new File([u], r.name || 'document.pdf', { type: r.mime || 'application/pdf' });
+    return true;
+  } catch (e) { console.warn('incoming', e); toast(t('errDoc')); return false; }
+}
+/** open the received file once the app is ready: after the opening screen, the unlock and the introduction */
+function checkIncoming() {
+  if (!native) return;
+  if (incomingRun) return incomingRun;
+  incomingRun = (async () => {
+    try {
+      if (!incomingFile) await grabIncoming();
+      if (!incomingFile || !appReady || !(await store.isOnboarded())) return;
+      while (document.getElementById('splash') || document.querySelector('.lock')) await new Promise(r => setTimeout(r, 200));
+      const f = incomingFile; incomingFile = null;
+      document.querySelectorAll('.modal-back, .drawer-back').forEach(m => m.remove());
+      await startFile(f);
+    } finally { incomingRun = null; }
+  })();
+  return incomingRun;
 }
 
 // ---------------- THEME / LOCK ----------------
@@ -236,7 +259,7 @@ function onboarding(fromMenu) {
   if (fromMenu) slides.splice(-2);
   let i = 0, bioOk = false;
   bioAvailable().then(v => { bioOk = v; if (slides[i] && slides[i].pin) draw(); });
-  const finish = async () => { await store.setOnboarded(); home(); };
+  const finish = async () => { await store.setOnboarded(); await home(); checkIncoming(); };
   const draw = () => {
     const s = slides[i], last = i === slides.length - 1;
     app.innerHTML = `
