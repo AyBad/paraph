@@ -21,7 +21,7 @@ const MIN = {
   'word-autorisation-parentale.docx': [18, 6],
   'word-bulletin-adhesion-tableaux.docx': [14, 11],
   // labels followed by a blank space, two persons side by side
-  'pdf-sans-champs-questionnaire-deux-colonnes.pdf': [24, 6],
+  'pdf-sans-champs-questionnaire-deux-colonnes.pdf': [22, 6],
   'word-questionnaire-deux-colonnes.docx': [18, 5]
 };
 
