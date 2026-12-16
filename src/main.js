@@ -59,10 +59,12 @@ function setKbSpace(h) {
   // if the system did resize the page (older phones), no extra space is needed
   const k = h && window.innerHeight < kbH0 - 80 ? 0 : h;
   document.documentElement.style.setProperty('--kb', k + 'px');
-  // the editor makes its own room (suggestion bar above the keyboard)
-  document.body.classList.toggle('kb-open', k > 0 && !document.querySelector('.editor'));
+  // dialogs always move above the keyboard; the page itself only outside the editor
+  // (the editor makes its own room: suggestion bar above the keyboard)
+  document.body.classList.toggle('kb-open', k > 0);
+  document.body.classList.toggle('kb-app', k > 0 && !document.querySelector('.editor'));
   const a = document.activeElement;
-  if (k && a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !a.closest('.editor')) setTimeout(() => a.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
+  if (k && a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && (!a.closest('.editor') || a.closest('.modal'))) setTimeout(() => a.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
 }
 function watchKeyboard() {
   if (!native) return;
